@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &mdash; Cinder & Sinew</title>
+  <meta name="description" content="Get in touch with Cinder & Sinew.">
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="wordmark">Cinder <span>&amp;</span> Sinew</a>
+      <button class="nav-toggle" id="nav-toggle">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" style="padding-bottom: 60px;">
+      <div class="container">
+        <span class="eyebrow">Reach Out</span>
+        <h1>Contact</h1>
+        <p class="hero-tag">
+          Questions about an event or just want to know more before committing. We&rsquo;re here.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM + COMMUNITY -->
+    <section>
+      <div class="container">
+        <div class="contact-grid">
+
+          <!-- FORM -->
+          <div>
+            <span class="eyebrow" style="margin-bottom: 24px;">Send a Message</span>
+            <form id="contact-form" action="https://formspree.io/f/xgobqzoy" method="POST">
+              <div class="form-field">
+                <label for="c-name">Name</label>
+                <input type="text" id="c-name" name="name" required>
+              </div>
+              <div class="form-field">
+                <label for="c-email">Email</label>
+                <input type="email" id="c-email" name="email" required>
+              </div>
+              <div class="form-field">
+                <label for="c-message">Message</label>
+                <textarea id="c-message" name="message" rows="5" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-solid btn-glow">Send Message &rarr;</button>
+              <div class="form-status" id="contact-status"></div>
+            </form>
+          </div>
+
+          <!-- COMMUNITY -->
+          <div>
+            <span class="eyebrow" style="margin-bottom: 24px;">Join the Community</span>
+            <p class="muted" style="margin-bottom: 24px;">
+              The conversation doesn&rsquo;t stop between events. Come find us where the tribe lives.
+            </p>
+            <div class="community-block">
+              <a href="https://www.facebook.com/share/g/17dR2aYqKi/" class="community-link" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+                Facebook Group
+              </a>
+              <a href="https://discord.gg/A5gFrD2qhA" class="community-link" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+                </svg>
+                Discord Server
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- QUOTE -->
+        <div class="quote-block">
+          <blockquote>
+            &ldquo;The cave you fear to enter holds the treasure you seek.&rdquo;
+          </blockquote>
+          <cite>Joseph Campbell</cite>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a href="index.html" class="wordmark">Cinder <span>&amp;</span> Sinew</a>
+        <ul class="footer-links">
+          <li><a href="events.html">Events</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-sg">
+        <img src="images/sg-logo.png" srcset="images/sg-logo.png 1x, images/sg-logo@112.png 2x" alt="Savage Gentleman">
+        <span>Part of the Savage Gentleman community</span>
+      </div>
+      <p class="footer-fine">&copy; <span id="year"></span> Cinder &amp; Sinew.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const form = document.getElementById("contact-form");
+    const status = document.getElementById("contact-status");
+    if (form) {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector("button[type=submit]");
+        btn.textContent = "Sending...";
+        btn.disabled = true;
+        try {
+          const res = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { Accept: "application/json" }
+          });
+          if (res.ok) {
+            status.className = "form-status success";
+            status.textContent = "Message sent. We\u2019ll get back to you shortly.";
+            form.reset();
+          } else {
+            throw new Error();
+          }
+        } catch {
+          status.className = "form-status error";
+          status.textContent = "Something went wrong. Try again or email us directly.";
+        }
+        btn.textContent = "Send Message \u2192";
+        btn.disabled = false;
+      });
+    }
+  </script>
+</body>
+</html>

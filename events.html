@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events &mdash; Cinder & Sinew</title>
+  <meta name="description" content="Upcoming Cinder & Sinew events and retreats.">
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="wordmark">Cinder <span>&amp;</span> Sinew</a>
+      <button class="nav-toggle" id="nav-toggle">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="events.html" class="active">Events</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" style="padding-bottom: 60px;">
+      <div class="container">
+        <span class="eyebrow">The Calendar</span>
+        <h1>Events</h1>
+        <p class="hero-tag">
+          Spots are limited. We keep it small on purpose. Click any marked date for details.
+        </p>
+      </div>
+    </section>
+
+    <!-- WHAT TO EXPECT -->
+    <section>
+      <div class="container">
+        <div class="combo-block">
+          <div class="combo-block-left">
+            <span class="eyebrow">What to Expect</span>
+            <h2 style="font-size: 1.5rem; margin-bottom: 16px;">Three Days. No Shortcuts.</h2>
+            <p>Sleep outdoors. Build the fire. Throw axes, learn to fight, cook the meal. Every activity exists to drive the kind of conversation that reveals something real about yourself.</p>
+            <p style="margin: 0;">Activities vary. The mission doesn&rsquo;t.</p>
+          </div>
+          <div class="combo-block-right">
+            <span class="section-label">Up Next</span>
+            <div class="combo-events" id="events-preview"></div>
+            <div style="margin-top: 20px; position: relative; z-index: 1;">
+              <a href="#request" class="btn btn-glow">Request a Seat</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPCOMING LIST -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">All Upcoming</span>
+          <h2>Full List</h2>
+        </div>
+        <div id="all-upcoming"></div>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section>
+      <div class="container">
+        <div class="cal-header">
+          <div class="cal-month" id="cal-month-label"></div>
+          <div class="cal-nav">
+            <button id="cal-prev" aria-label="Previous month">&larr; Prev</button>
+            <button id="cal-next" aria-label="Next month">Next &rarr;</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-detail" id="cal-detail"></div>
+      </div>
+    </section>
+
+    <!-- REQUEST A SEAT -->
+    <section id="request">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Join Us</span>
+          <h2>Request a Seat</h2>
+          <p>
+            We keep events selective so every room holds its weight. A short request
+            helps us match you to the right event and make sure the group fits.
+            After you submit, we&rsquo;ll follow up directly.
+          </p>
+        </div>
+
+        <iframe name="submit-target" style="display:none;"></iframe>
+        <form id="request-form" style="max-width: 640px;" action="https://script.google.com/macros/s/AKfycbyRU1kCMutQzQl596stGqMP5OgQoS8bEyAIPG7tofbuHtvzRBdRnTTjiCcDyJcieyUjSg/exec" method="POST" target="submit-target">
+          <div class="app-form-grid">
+            <div class="form-field">
+              <label for="req-name">Full Name</label>
+              <input type="text" id="req-name" name="name" required>
+            </div>
+            <div class="form-field">
+              <label for="req-email">Email</label>
+              <input type="email" id="req-email" name="email" required>
+            </div>
+            <div class="form-field">
+              <label for="req-phone">Phone</label>
+              <input type="tel" id="req-phone" name="phone">
+            </div>
+            <div class="form-field">
+              <label for="req-location">City / State</label>
+              <input type="text" id="req-location" name="location">
+            </div>
+            <div class="form-field">
+              <label for="req-event">Which Event?</label>
+              <select id="req-event" name="event">
+                <option value="">Select one</option>
+                <option value="fall-retreat-2026">Fall Retreat &mdash; Sept 25&ndash;27, 2026</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="req-attended">Attended Before?</label>
+              <select id="req-attended" name="attended">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="form-field full-width">
+              <label for="req-why">What draws you to this?</label>
+              <textarea id="req-why" name="why" rows="4"></textarea>
+            </div>
+            <div class="form-field full-width">
+              <label for="req-notes">Anything we should know? (injuries, experience, allergies)</label>
+              <textarea id="req-notes" name="notes" rows="3"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-solid btn-glow">Submit Request &rarr;</button>
+          <div class="form-status" id="form-status"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT NUDGE -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Questions First?</span>
+          <h2>Talk to Us Before You Commit</h2>
+          <p>
+            If you&rsquo;d rather ask a question before filling anything out,
+            reach out directly. We&rsquo;re happy to talk it through.
+          </p>
+        </div>
+        <a href="contact.html" class="btn btn-glow">Contact Us</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a href="index.html" class="wordmark">Cinder <span>&amp;</span> Sinew</a>
+        <ul class="footer-links">
+          <li><a href="events.html">Events</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-sg">
+        <img src="images/sg-logo.png" srcset="images/sg-logo.png 1x, images/sg-logo@112.png 2x" alt="Savage Gentleman">
+        <span>Part of the Savage Gentleman community</span>
+      </div>
+      <p class="footer-fine">&copy; <span id="year"></span> Cinder &amp; Sinew.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/events-data.js"></script>
+  <script src="js/calendar.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Seat request — posts to hidden iframe to bypass CORS on Apps Script
+    const form = document.getElementById("request-form");
+    const status = document.getElementById("form-status");
+    const iframe = document.querySelector('iframe[name="submit-target"]');
+
+    if (form && iframe) {
+      form.addEventListener("submit", (e) => {
+        const btn = form.querySelector("button[type=submit]");
+        btn.textContent = "Sending...";
+        btn.disabled = true;
+        status.className = "";
+        status.style.display = "none";
+
+        // iframe fires load when Apps Script responds
+        iframe.addEventListener("load", function onLoad() {
+          iframe.removeEventListener("load", onLoad);
+          status.className = "form-status success";
+          status.textContent = "Request received. We\u2019ll be in touch shortly.";
+          status.style.display = "block";
+          form.reset();
+          btn.textContent = "Submit Request \u2192";
+          btn.disabled = false;
+        });
+      });
+    }
+
+    // Upcoming list
+    // Events preview in combo block (up to 2 events)
+    (function () {
+      const container = document.getElementById("events-preview");
+      const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const today = new Date();
+      today.setHours(0,0,0,0);
+
+      container.innerHTML = '<div class="cal-empty-msg">Loading&hellip;</div>';
+
+      loadEvents().then((EVENTS) => {
+        const upcoming = EVENTS
+          .filter(ev => new Date(ev.endDate + "T00:00:00") >= today)
+          .sort((a,b) => new Date(a.startDate) - new Date(b.startDate))
+          .slice(0, 2);
+
+        if (!upcoming.length) {
+          container.innerHTML = '<div class="cal-empty-msg">No events currently scheduled.</div>';
+          return;
+        }
+
+        container.innerHTML = "";
+        upcoming.forEach(ev => {
+          const start = new Date(ev.startDate + "T00:00:00");
+          const end = new Date(ev.endDate + "T00:00:00");
+          const dateLabel = (ev.startDate === ev.endDate)
+            ? `${MONTHS[start.getMonth()]} ${start.getDate()}, ${start.getFullYear()}`
+            : `${MONTHS[start.getMonth()]} ${start.getDate()}\u2013${end.getDate()}, ${start.getFullYear()}`;
+
+          const card = document.createElement("div");
+          card.className = "event-card";
+          card.style.marginBottom = "16px";
+          card.innerHTML = `
+            <div class="event-date-block">
+              <div class="day">${start.getDate()}</div>
+              <div class="month">${MONTHS[start.getMonth()]}</div>
+            </div>
+            <div>
+              <h3 class="mt-0">${ev.title}</h3>
+              <p class="event-meta" style="margin-top:0;">${dateLabel} &mdash; ${ev.location}</p>
+              ${ (ev.spotsTotal != null && ev.spotsLeft != null)
+                ? (ev.spotsLeft <= 0
+                    ? `<p class="event-meta text-ember">FULL</p>`
+                    : `<p class="event-meta">${ev.spotsLeft} of ${ev.spotsTotal} spots open</p>`)
+                : "" }
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      });
+    })();
+
+    // Full upcoming list
+    (function () {
+      const container = document.getElementById("all-upcoming");
+      const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const today = new Date();
+      today.setHours(0,0,0,0);
+
+      container.innerHTML = '<div class="cal-empty-msg">Loading events&hellip;</div>';
+
+      loadEvents().then((EVENTS) => {
+        const upcoming = EVENTS
+          .filter(ev => new Date(ev.endDate + "T00:00:00") >= today)
+          .sort((a,b) => new Date(a.startDate) - new Date(b.startDate));
+
+        if (!upcoming.length) {
+          container.innerHTML = '<div class="cal-empty-msg">No events currently scheduled. Check back soon, or follow the community for announcements.</div>';
+          return;
+        }
+
+        container.innerHTML = "";
+
+        upcoming.forEach(ev => {
+          const start = new Date(ev.startDate + "T00:00:00");
+          const end = new Date(ev.endDate + "T00:00:00");
+          const dateLabel = (ev.startDate === ev.endDate)
+            ? `${MONTHS[start.getMonth()]} ${start.getDate()}, ${start.getFullYear()}`
+            : `${MONTHS[start.getMonth()]} ${start.getDate()}\u2013${end.getDate()}, ${start.getFullYear()}`;
+
+          const card = document.createElement("div");
+          card.className = "event-card";
+          card.innerHTML = `
+            <div class="event-date-block">
+              <div class="day">${start.getDate()}</div>
+              <div class="month">${MONTHS[start.getMonth()]}</div>
+            </div>
+            <div>
+              <h3 class="mt-0">${ev.title}</h3>
+              <p class="event-meta" style="margin-top: 0;">${dateLabel} &mdash; ${ev.location}</p>
+              <p class="muted">${ev.summary}</p>
+              <div class="event-tags">
+                ${ev.pillars.map(p => `<span class="tag">${p}</span>`).join("")}
+              </div>
+              ${ (ev.spotsTotal != null && ev.spotsLeft != null)
+                ? (ev.spotsLeft <= 0
+                    ? `<p class="event-meta text-ember">FULL</p>`
+                    : `<p class="event-meta">${ev.spotsLeft} of ${ev.spotsTotal} spots open</p>`)
+                : "" }
+              <div style="margin-top: 14px;">
+                <a href="#request" class="btn btn-solid btn-glow" style="font-size: 0.72rem; padding: 10px 20px;">Request a Seat</a>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
